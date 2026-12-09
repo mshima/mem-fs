@@ -730,6 +730,9 @@ __metadata:
 "@mem-fs/core@workspace:*, @mem-fs/core@workspace:packages/core":
   version: 0.0.0-use.local
   resolution: "@mem-fs/core@workspace:packages/core"
+  dependencies:
+    mem-fs-4: "npm:mem-fs@4.1.5"
+    mem-fs-5: "npm:mem-fs@5.0.0"
   peerDependencies:
     "@types/node": ">=18"
   peerDependenciesMeta:
@@ -3499,6 +3502,42 @@ __metadata:
     proc-log: "npm:^6.0.0"
     ssri: "npm:^13.0.0"
   checksum: 10/01bc13d8e851212d55bbf0510dd5f94b9f239f253dfbd84275e23d1798ba7323a08b3c16031b83676fe75381ad5c70d17542c7b6828c98ee6e0d3eacdaf83ebb
+  languageName: node
+  linkType: hard
+
+"mem-fs-4@npm:mem-fs@4.1.5":
+  version: 4.1.5
+  resolution: "mem-fs@npm:4.1.5"
+  dependencies:
+    vinyl: "npm:^3.0.1"
+    vinyl-file: "npm:^5.0.0"
+  peerDependencies:
+    "@types/node": ">=18"
+    "@types/vinyl": ^2.0.12
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+    "@types/vinyl":
+      optional: true
+  checksum: 10/7d5c41e2be46e5a53903e3f13226f2cc66489e05e4e9b40bdc9becde58a90e89636c26da0fd668b41b2c062b58d94ef95977453553b33f50f85e2a0ac1538c4d
+  languageName: node
+  linkType: hard
+
+"mem-fs-5@npm:mem-fs@5.0.0":
+  version: 5.0.0
+  resolution: "mem-fs@npm:5.0.0"
+  dependencies:
+    vinyl: "npm:^3.0.1"
+    vinyl-file: "npm:^5.0.0"
+  peerDependencies:
+    "@types/node": ">=18"
+    "@types/vinyl": ^2.0.12
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+    "@types/vinyl":
+      optional: true
+  checksum: 10/7fbb597c8f775815a00e2658cb3015213dc750b80f8ce27b5678891eab0ed24160936cc286b257648536f4e2901e20b14472808b0bb44c8c168d7b2053c93700
   languageName: node
   linkType: hard
 

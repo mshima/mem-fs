@@ -17,6 +17,14 @@ export type PipelineOptions<StoreFile extends { path: string } = { path: string 
 };
 
 /**
+ * A transform as a store takes it, whatever the source it declares: the
+ * `mem-fs` versions before 6 type the source of their transforms otherwise,
+ * and their stores are a `Store` too.
+ */
+// oxlint-disable-next-line typescript/no-explicit-any -- the source differs between the versions of the stores
+export type StoreTransform<StoreFile> = PipelineTransform<any, StoreFile>;
+
+/**
  * The files of a store: what an editor, or any other tool working on a store
  * it did not create, needs from it. A `mem-fs` store is one.
  */
@@ -28,8 +36,8 @@ export interface Store<StoreFile extends { path: string } = { path: string }> {
   all: () => StoreFile[];
   stream: (options?: StreamOptions<StoreFile>) => Readable;
   pipeline: (
-    options?: PipelineOptions<StoreFile> | FileTransform<StoreFile>,
-    ...transforms: FileTransform<StoreFile>[]
+    options?: PipelineOptions<StoreFile> | StoreTransform<StoreFile>,
+    ...transforms: StoreTransform<StoreFile>[]
   ) => Promise<void>;
 }
 

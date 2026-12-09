@@ -22,8 +22,9 @@ function countFiles(store: Store): number {
 }
 ```
 
-- `Store<StoreFile>` — the methods of a store: `get`, `existsInMemory`, `add`, `each`, `all`, `stream` and `pipeline`. The `Store` class of `mem-fs` implements it. The events of a store are not part of it.
+- `Store<StoreFile>` — the methods of a store: `get`, `existsInMemory`, `add`, `each`, `all`, `stream` and `pipeline`. The `Store` class of `mem-fs` implements it, and the stores of `mem-fs` 4 and 5 fit it too. The events of a store are not part of it.
 - `FileTransform<StoreFile>`, `PipelineOptions<StoreFile>`, `StreamOptions<StoreFile>` — the arguments of `store.pipeline()` and `store.stream()`.
+- `StoreTransform<StoreFile>` — a transform as `Store#pipeline()` takes it, whatever its source: `mem-fs` typed the source of a transform otherwise before 6.
 - `isFileTransform(value)` — whether the first argument of `store.pipeline()` is a transform and not its options.
 
 A file is `{ path: string }` unless a type is given; `mem-fs` gives its own types a vinyl `File` as the default.
