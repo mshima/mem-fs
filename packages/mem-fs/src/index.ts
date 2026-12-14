@@ -2,27 +2,30 @@ import { EventEmitter } from 'node:events';
 import path from 'node:path';
 import stripBomBuffer from 'strip-bom-buf';
 import File from 'vinyl';
+import type { MemFsFile } from './file.ts';
 import { type PipelineTransform, Readable, Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import fs from 'node:fs';
+
+export type { MemFsFile } from './file.ts';
 
 export type FileTransform<StoreFile> = PipelineTransform<
   AsyncIterable<StoreFile>,
   StoreFile
 >;
 
-export type StreamOptions<StoreFile extends { path: string } = File> = {
+export type StreamOptions<StoreFile extends { path: string } = MemFsFile> = {
   filter?: (file: StoreFile) => boolean;
 };
 
-export type PipelineOptions<StoreFile extends { path: string } = File> = {
+export type PipelineOptions<StoreFile extends { path: string } = MemFsFile> = {
   filter?: (file: StoreFile) => boolean;
   resolveConflict?: (current: StoreFile, newFile: StoreFile) => StoreFile;
   refresh?: boolean;
   allowOverride?: boolean;
 };
 
-export function isFileTransform<StoreFile extends { path: string } = File>(
+export function isFileTransform<StoreFile extends { path: string } = MemFsFile>(
   transform: PipelineOptions<StoreFile> | FileTransform<StoreFile> | undefined,
 ): transform is FileTransform<StoreFile> {
   return (
@@ -32,7 +35,7 @@ export function isFileTransform<StoreFile extends { path: string } = File>(
   );
 }
 
-export function loadFile(filepath: string): File {
+export function loadFile(filepath: string): MemFsFile {
   const stat = fs.statSync(filepath, { throwIfNoEntry: false });
   if (stat?.isDirectory() === true) {
     return new File({
@@ -70,7 +73,7 @@ export function loadFile(filepath: string): File {
 
 // EventEmitter is part of the public API (`store.on('change', ...)`)
 // oxlint-disable-next-line unicorn/prefer-event-target
-export class Store<StoreFile extends { path: string } = File> extends EventEmitter {
+export class Store<StoreFile extends { path: string } = MemFsFile> extends EventEmitter {
   private store = new Map<string, StoreFile>();
 
   get(filepath: string): StoreFile {
@@ -80,9 +83,9 @@ export class Store<StoreFile extends { path: string } = File> extends EventEmitt
       return cached;
     }
 
-    // Disk loads produce vinyl File; StoreFile is a structural { path: string } type.
+    // Disk loads produce a MemFsFile; StoreFile is a structural { path: string } type.
     // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-    const file = loadFile(resolvedPath) as File & StoreFile;
+    const file = loadFile(resolvedPath) as MemFsFile & StoreFile;
     this.store.set(resolvedPath, file);
     return file;
   }
@@ -217,6 +220,8 @@ export class Store<StoreFile extends { path: string } = File> extends EventEmitt
   }
 }
 
-export function create<StoreFile extends { path: string } = File>(): Store<StoreFile> {
+export function create<
+  StoreFile extends { path: string } = MemFsFile,
+>(): Store<StoreFile> {
   return new Store<StoreFile>();
 }

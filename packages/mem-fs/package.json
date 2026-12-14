@@ -42,14 +42,10 @@
     "vinyl": "^3.0.1"
   },
   "peerDependencies": {
-    "@types/node": ">=18",
-    "@types/vinyl": "^2.0.12"
+    "@types/node": ">=18"
   },
   "peerDependenciesMeta": {
     "@types/node": {
-      "optional": true
-    },
-    "@types/vinyl": {
       "optional": true
     }
   },

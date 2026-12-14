@@ -58,14 +58,10 @@
     "escape-regexp": "0.0.1"
   },
   "peerDependencies": {
-    "@types/node": ">=20",
-    "@types/vinyl": "^2.0.12"
+    "@types/node": ">=20"
   },
   "peerDependenciesMeta": {
     "@types/node": {
-      "optional": true
-    },
-    "@types/vinyl": {
       "optional": true
     }
   },

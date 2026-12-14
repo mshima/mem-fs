@@ -1,4 +1,4 @@
-import type { FileTransform, PipelineOptions, Store } from 'mem-fs';
+import type { FileTransform, MemFsFile, PipelineOptions, Store } from 'mem-fs';
 import type { StatefulFile } from 'mem-fs/state';
 import assert from 'node:assert';
 import type fs from 'node:fs';
@@ -95,7 +95,7 @@ export interface MemFsEditorFile extends StatefulFile {
 
 // We don't support StreamFile and stat is not guaranteed to be a fs.Stat instance
 export interface VinylMemFsEditorFile
-  extends Omit<File, 'contents' | 'stat'>, MemFsEditorFile {}
+  extends Omit<MemFsFile, 'contents' | 'stat'>, MemFsEditorFile {}
 
 export class MemFsEditor<
   EditorFile extends MemFsEditorFile = VinylMemFsEditorFile,
