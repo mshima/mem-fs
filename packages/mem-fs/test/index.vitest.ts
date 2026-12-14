@@ -33,6 +33,7 @@ describe('mem-fs', () => {
   describe('#get() / #add() / #existsInMemory()', () => {
     it('load file from disk', () => {
       const file = store.get(fixtureA);
+      assert.ok(File.isVinyl(file));
       assert.deepEqual(file.contents, Buffer.from('foo\n'));
       assert.equal(file.cwd, process.cwd());
       assert.equal(file.base, process.cwd());
@@ -67,6 +68,7 @@ describe('mem-fs', () => {
 
     it('returns empty file reference if file does not exist', () => {
       const file = store.get(absentFile);
+      assert.ok(File.isVinyl(file));
       assert.equal(file.contents, null);
       assert.equal(file.cwd, process.cwd());
       assert.equal(file.base, process.cwd());

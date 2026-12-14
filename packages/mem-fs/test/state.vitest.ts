@@ -149,7 +149,7 @@ describe('state', () => {
 
   it('works directly on a vinyl file from Store', () => {
     const store = create();
-    const storeFile = store.get(fixtureFile);
+    const storeFile: StatefulFile = store.get(fixtureFile);
 
     expect(isFilePending(storeFile)).toBe(false);
 
@@ -159,8 +159,8 @@ describe('state', () => {
 
     markCommitted(storeFile);
 
-    expect(storeFile['committed']).toBe(true);
-    expect(storeFile['stateCleared']).toBe('modified');
+    expect(storeFile.committed).toBe(true);
+    expect(storeFile.stateCleared).toBe('modified');
     expect(isFilePending(storeFile)).toBe(false);
   });
 });

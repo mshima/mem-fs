@@ -267,7 +267,7 @@ describe.each(['copyTpl', 'copyTplAsync'] as const)('#%s()', (method) => {
     const newPath = '/new/path/file.txt';
     await memFs[method](filepath, newPath, { name: 'new content' });
 
-    expect(memFs.store.get(newPath)['history']).toMatchObject([
+    expect(Reflect.get(memFs.store.get(newPath), 'history')).toMatchObject([
       path.resolve(filepath),
       path.resolve(newPath),
     ]);

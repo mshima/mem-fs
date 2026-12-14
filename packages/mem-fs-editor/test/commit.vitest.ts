@@ -112,7 +112,10 @@ describe('#commit()', () => {
     expect(memFs.read(path.join(output, 'file-1.txt'))).toBe('modified');
     expect(memFs.read(path.join(output, 'file-2.txt'))).not.toBe('modified');
     expect(memFs.store.get(path.join(output, 'file-1.txt')).committed).toBeTruthy();
-    expect(memFs.store.get(path.join(output, 'file-2.txt'))['result']).toBeUndefined();
+
+    const file2 = memFs.store.get(path.join(output, 'file-2.txt'));
+
+    expect(Reflect.get(file2, 'result')).toBeUndefined();
   });
 
   it('write file to disk', async () => {
